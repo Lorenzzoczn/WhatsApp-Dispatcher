@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Dispatcher</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        h1 { margin-bottom: 30px; }
+        .section { background: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; }
+        h2 { margin-bottom: 15px; color: #333; }
+        input, textarea, select { width: 100%; padding: 10px; margin: 5px 0; border: 1px solid #ddd; border-radius: 4px; }
+        button { padding: 10px 20px; background: #25D366; color: white; border: none; border-radius: 4px; cursor: pointer; margin: 5px; }
+        button:hover { background: #128C7E; }
+        .btn-secondary { background: #555; }
+        .btn-secondary:hover { background: #333; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #f8f8f8; }
+        .etapa { background: #f9f9f9; padding: 10px; margin: 10px 0; border-left: 3px solid #25D366; }
+        .status { padding: 3px 8px; border-radius: 3px; font-size: 12px; }
+        .status-pendente { background: #fff3cd; color: #856404; }
+        .status-enviado { background: #d4edda; color: #155724; }
+        .status-erro { background: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📱 WhatsApp Dispatcher</h1>
+
+        <div class="section">
+            <h2>1. Importar Contatos (CSV)</h2>
+            <input type="file" id="csvFile" accept=".csv">
+            <button onclick="importarContatos()">Importar CSV</button>
+            <button class="btn-secondary" onclick="listarContatos()">Listar Contatos</button>
+            <div id="contatosResult"></div>
+        </div>
+
+        <div class="section">
+            <h2>2. Criar Campanha Simples</h2>
+            <input type="text" id="campanhaNome" placeholder="Nome da campanha">
+            <textarea id="campanhaMensagem" rows="3" placeholder="Mensagem"></textarea>
+            <input type="number" id="campanhaDelayMin" placeholder="Delay mínimo (segundos)">
+            <input type="number" id="campanhaDelayMax" placeholder="Delay máximo (segundos)">
+            <button onclick="criarCampanha()">Criar Campanha</button>
+            <button class="btn-secondary" onclick="listarCampanhas()">Listar Campanhas</button>
+            <div id="campanhasResult"></div>
+        </div>
+
+        <div class="section">
+            <h2>3. Criar Fluxo Automático</h2>
+            <input type="text" id="fluxoNome" placeholder="Nome do fluxo">
+            <textarea id="fluxoDescricao" rows="2" placeholder="Descrição"></textarea>
+            
+            <h3>Etapas:</h3>
+            <div id="etapasContainer">
+                <div class="etapa">
+                    <input type="text" class="etapaMensagem" placeholder="Mensagem da etapa 1">
+                    <input type="number" class="etapaDelay" placeholder="Delay em minutos">
+                </div>
+            </div>
+            <button class="btn-secondary" onclick="adicionarEtapa()">+ Adicionar Etapa</button>
+            <button onclick="criarFluxo()">Criar Fluxo</button>
+            <button class="btn-secondary" onclick="listarFluxos()">Listar Fluxos</button>
+            <div id="fluxosResult"></div>
+        </div>
+
+        <div class="section">
+            <h2>4. Adicionar Contatos ao Fluxo</h2>
+            <select id="fluxoSelect"></select>
+            <select id="contatosSelect" multiple size="5"></select>
+            <button onclick="adicionarContatosFluxo()">Adicionar ao Fluxo</button>
+        </div>
+
+        <div class="section">
+            <h2>5. Fila de Envio</h2>
+            <button onclick="listarFila()">Atualizar Fila</button>
+            <div id="filaResult"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
